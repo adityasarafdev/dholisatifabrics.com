@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: `${siteUrl}/about`,
-    title: `About Us — ${siteName}`,
+    title: `About Us | ${siteName}`,
     description,
     siteName,
     images: [{ url: "/logo.jpeg", width: 750, height: 750, alt: siteName }],
@@ -43,7 +43,7 @@ const aboutJsonLd = {
 };
 
 const facts = [
-  { value: `${productSlugs.length}+`, label: "Product categories" },
+  { value: `${productSlugs.length}+`, label: "Products" },
   { value: "Pan-India", label: "Shipping" },
   { value: "Mon to Sat", label: "9 AM to 7 PM" },
 ];

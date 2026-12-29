@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import styles from "./page.module.css";
 import { ProductIcon } from "@/components/ProductIcon";
 import { QuoteButton } from "@/components/QuoteForm";
 import { whatsappLink } from "@/lib/contact";
+import { googleSummary, reviews, type Review } from "@/data/reviews";
 
 const productCategories = [
   { title: "Non Woven Bags", description: "Durable non-woven carry bags for retail and promotions.", slug: "non-woven-bag" },
@@ -33,6 +34,7 @@ const productCategories = [
   { title: "Bag Closer Thread", description: "Premium cotton & polyester bag closer thread for high-speed machines.", slug: "bag-closer-thread" },
   { title: "Nylon Threads", description: "Nylon threads for stitching and reinforcement.", slug: "nylon-threads" },
   { title: "Non Woven Box Bags", description: "Printed non-woven box bags with side gusset for sweets and retail.", slug: "non-woven-box-bag" },
+  { title: "Loop Handle Box Bags", description: "Non-woven box bags with stitched loop handles and side gusset.", slug: "loop-handle-box-bag" },
   { title: "HDPE Carry Bags", description: "Laminated woven HDPE carry bags with stitched handles.", slug: "hdpe-carry-bag" },
   { title: "Printed Cotton Shopping Bags", description: "Laminated cotton shopping bags with side gusset and custom print.", slug: "printed-cotton-shopping-bag" },
   { title: "Canvas Jumbo Bags", description: "Large canvas bags with lifting handles for grain and bulk storage.", slug: "canvas-jumbo-bag" },
@@ -46,8 +48,68 @@ const productCategories = [
   { title: "Bag Closer Sewing Machine", description: "Portable electric bag closer for PP, HDPE, jute, and paper sacks.", slug: "bag-closer-sewing-machine" },
   { title: "Continuous Band Sealer Machine", description: "Horizontal band sealer for continuous sealing of pouches and bags.", slug: "continuous-band-sealer-machine" },
   { title: "Vertical Band Sealer Machine", description: "Band sealer with stand for sealing standing pouches of loose products.", slug: "vertical-band-sealer-machine" },
+  { title: "Pedal Sealing Machine", description: "Foot operated heat sealer that keeps both hands free for the bag.", slug: "pedal-sealing-machine" },
+  { title: "Digital Platform Weighing Scale", description: "200 kg digital platform scale with stainless steel pan and handle.", slug: "digital-platform-weighing-scale" },
   { title: "Handheld Inkjet Printer", description: "Portable inkjet coder for batch, MFG, EXP dates, and QR codes.", slug: "handheld-inkjet-printer" },
 ];
+
+const productSegments: { id: string; title: string; slugs: string[] }[] = [
+  {
+    id: "non-woven",
+    title: "Non Woven",
+    slugs: ["non-woven-bag", "loop-handle-bag", "d-w-cut-bag", "non-woven-box-bag", "loop-handle-box-bag", "non-woven-fabric-roll"],
+  },
+  {
+    id: "bags-sacks",
+    title: "Bags & Sacks",
+    slugs: ["bopp-bag", "pp-bag", "hdpe-bag-sacks", "hdpe-carry-bag", "delivery-cargo-bags", "ldpe-liner-bag"],
+  },
+  {
+    id: "jute-cotton-canvas-bags",
+    title: "Jute, Cotton & Canvas Bags",
+    slugs: ["jute-bags", "cotton-canvas-bag", "printed-cotton-shopping-bag", "canvas-jumbo-bag"],
+  },
+  {
+    id: "cloth-canvas",
+    title: "Cloth & Canvas Products",
+    slugs: ["hessian-cloth", "laminated-cotton-cloth", "cotton-canvas-conveyor-belt", "canvas-wall-organizer"],
+  },
+  {
+    id: "tarpaulins-nets",
+    title: "Tarpaulins & Nets",
+    slugs: ["hdpe-tarpaulin", "canvas-tarpaulin", "plastic-tarpaulin", "shade-net-construction-net"],
+  },
+  {
+    id: "packaging",
+    title: "Rolls, Films & Labels",
+    slugs: ["hdpe-rolls", "ldpe-sheets", "stretch-film", "bopp-printed-film-roll", "packaging-pouches", "bopp-sticker-labels", "self-adhesive-labels"],
+  },
+  {
+    id: "threads",
+    title: "Threads & Accessories",
+    slugs: ["bag-closer-thread", "nylon-threads", "polypropylene-niwar", "printed-mask"],
+  },
+  {
+    id: "machines",
+    title: "Machines & Equipment",
+    slugs: ["bag-closer-sewing-machine", "continuous-band-sealer-machine", "vertical-band-sealer-machine", "pedal-sealing-machine", "digital-platform-weighing-scale", "handheld-inkjet-printer"],
+  },
+];
+
+const productBySlug = new Map(productCategories.map((p) => [p.slug, p]));
+const segmentedProducts = productSegments.map((segment) => ({
+  ...segment,
+  products: segment.slugs.map((slug) => {
+    const product = productBySlug.get(slug);
+    if (!product) throw new Error(`Unknown product in segment ${segment.id}: ${slug}`);
+    return product;
+  }),
+}));
+
+const unsegmented = productCategories.filter((p) => !productSegments.some((s) => s.slugs.includes(p.slug)));
+if (unsegmented.length) {
+  throw new Error(`Products missing a segment: ${unsegmented.map((p) => p.slug).join(", ")}`);
+}
 
 const quoteOptions = productCategories.map(({ slug, title }) => ({ slug, title }));
 
@@ -155,7 +217,7 @@ const websiteJsonLd = {
 const productCatalogJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: `${siteName} — Product Catalogue`,
+  name: `${siteName} Product Catalogue`,
   itemListOrder: "https://schema.org/ItemListOrderAscending",
   numberOfItems: productCategories.length,
   itemListElement: productCategories.map((category, index) => ({
@@ -167,13 +229,13 @@ const productCatalogJsonLd = {
 };
 
 const heroMetrics = [
-  { value: "35+", label: "Product categories" },
+  { value: `${productCategories.length}+`, label: "Products" },
   { value: "Bulk", label: "Manufacturing ready" },
   { value: "Fast", label: "Sampling turnaround" },
 ];
 
 const trustStrip = [
-  { icon: "mapPin", label: "Patna, Bihar — Pan-India shipping" },
+  { icon: "mapPin", label: "Patna, Bihar · Pan-India shipping" },
   { icon: "award", label: "Established manufacturer" },
   { icon: "handshake", label: "Custom & bulk orders" },
   { icon: "checkCircle", label: "Quality inspected" },
@@ -181,7 +243,7 @@ const trustStrip = [
 
 const capabilities = [
   { icon: "ruler", title: "Custom sizing", description: "Tailored sizes, GSM options, lamination, and handle styles to match your application." },
-  { icon: "printer", title: "Multi-color printing", description: "Ready-stock multi-color printing for campaigns, brand activation, and packaging." },
+  { icon: "printer", title: "Multi-colour printing", description: "Ready-stock multi-colour printing for campaigns, brand activation, and packaging." },
   { icon: "shield", title: "Reinforced stitching", description: "Industrial threads and reinforced seams engineered for load-bearing bags." },
   { icon: "droplet", title: "Weather-resistant", description: "Tarpaulins and covers built for outdoor logistics and industrial use." },
   { icon: "sparkles", title: "Rapid sampling", description: "Fast sample turnaround to validate print layouts and materials before scale." },
@@ -189,11 +251,90 @@ const capabilities = [
 ];
 
 const processSteps = [
-  { icon: "clipboard", title: "Consult", description: "Share your requirements — sizes, GSM, print specs, quantities. We'll advise on the best material fit." },
+  { icon: "clipboard", title: "Consult", description: "Share your requirements: sizes, GSM, print specs, and quantities. We'll advise on the best material fit." },
   { icon: "packageOpen", title: "Sample", description: "Approve samples with your branding and materials. Fast turnaround so you can validate quickly." },
   { icon: "factory", title: "Manufacture", description: "Production runs at our facility with quality inspection at every step." },
   { icon: "send", title: "Deliver", description: "Securely packed and shipped pan-India. Bulk-ready logistics for predictable supply." },
 ];
+
+function Stars({ rating, size = 16 }: { rating: number; size?: number }) {
+  return (
+    <span className={styles.stars} role="img" aria-label={`Rated ${rating} out of 5`}>
+      {[1, 2, 3, 4, 5].map((n) => {
+        // Fill each star fully, partly or not at all, so ratings like 4.6 show correctly.
+        const fill = Math.max(0, Math.min(1, rating - (n - 1)));
+        return (
+          <span key={n} className={styles.star} style={{ width: size, height: size }}>
+            <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className={styles.starEmpty}>
+              <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+            </svg>
+            <span className={styles.starFill} style={{ width: `${fill * 100}%` }}>
+              <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+                <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+              </svg>
+            </span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+const REVIEWS_SHOWN = 3;
+
+function ReviewCard({
+  review,
+  expanded = false,
+  onToggle,
+}: {
+  review: Review;
+  expanded?: boolean;
+  onToggle?: () => void;
+}) {
+  const textRef = useRef<HTMLQuoteElement>(null);
+  const [isCut, setIsCut] = useState(false);
+
+  // Show Read more only when the text really runs past five lines at this width.
+  useLayoutEffect(() => {
+    const text = textRef.current;
+    if (!text || expanded) return;
+    const check = () => setIsCut(text.scrollHeight > text.clientHeight + 1);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(text);
+    return () => observer.disconnect();
+  }, [expanded]);
+
+  return (
+    <figure className={styles.reviewCard}>
+      <div className={styles.reviewTop}>
+        <Stars rating={review.rating} />
+        <svg className={styles.reviewQuote} viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path d="M9.5 6C6.5 7.3 4.5 10 4.5 13.6V18h5.3v-5.2H7.3c.1-2.2 1.3-3.9 3.2-4.9L9.5 6zm9 0c-3 1.3-5 4-5 7.6V18h5.3v-5.2h-2.5c.1-2.2 1.3-3.9 3.2-4.9L18.5 6z" />
+        </svg>
+      </div>
+      <blockquote ref={textRef} className={`${styles.reviewText} ${expanded ? "" : styles.reviewTextClamped}`}>
+        {review.text}
+      </blockquote>
+      {(isCut || expanded) && (
+        <button type="button" className={styles.reviewMore} onClick={onToggle} aria-expanded={expanded}>
+          {expanded ? "Show less" : "Read more"}
+        </button>
+      )}
+      <figcaption className={styles.reviewAuthor}>
+        <span className={styles.reviewAvatar} aria-hidden="true">
+          {review.name.trim().charAt(0).toUpperCase()}
+        </span>
+        <span className={styles.reviewMeta}>
+          <span className={styles.reviewName}>{review.name}</span>
+          <span className={styles.reviewSource}>
+            Google review{review.date ? ` · ${review.date}` : ""}
+          </span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
 
 function pickHeroProducts() {
   return [...productCategories]
@@ -219,8 +360,56 @@ export default function Home() {
     useState<{ title: string; slug: string }[]>(defaultHeroProducts);
 
   const [heroPaused, setHeroPaused] = useState(false);
+  const [activeSegment, setActiveSegment] = useState("all");
+  const segmentTabsRef = useRef<HTMLDivElement>(null);
+
+  const [reviewStart, setReviewStart] = useState(0);
+  const [reviewsPaused, setReviewsPaused] = useState(false);
+  const [expandedReview, setExpandedReview] = useState<number | null>(null);
+  const reviewMeasureRef = useRef<HTMLDivElement>(null);
+  const [reviewCardHeight, setReviewCardHeight] = useState(0);
+  const visibleReviews = Array.from({ length: Math.min(REVIEWS_SHOWN, reviews.length) }, (_, i) => {
+    const index = (reviewStart + i) % reviews.length;
+    return { review: reviews[index], index };
+  });
+
+  // Move the reviews along one at a time, pausing on hover or focus and for
+  // visitors who prefer reduced motion.
+  useEffect(() => {
+    if (reviews.length <= REVIEWS_SHOWN || reviewsPaused || expandedReview !== null) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setReviewStart((s) => (s + 1) % reviews.length), 6000);
+    return () => clearInterval(id);
+  }, [reviewsPaused, expandedReview]);
+
+  // Give every card the same height: the tallest card with long reviews cut to five
+  // lines. A hidden copy of all the reviews is measured at the current width, so the
+  // box keeps one size (and does not flicker) as the reviews rotate. An opened
+  // review can still grow past it.
+  useLayoutEffect(() => {
+    const measure = reviewMeasureRef.current;
+    if (!measure) return;
+    const update = () => {
+      const tallest = Math.max(0, ...Array.from(measure.children, (card) => (card as HTMLElement).offsetHeight));
+      setReviewCardHeight(tallest);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(measure);
+    return () => observer.disconnect();
+  }, []);
+
   const previewTriggerRef = useRef<HTMLElement | null>(null);
   const previewCloseRef = useRef<HTMLButtonElement>(null);
+
+  const selectSegment = (id: string) => {
+    setActiveSegment(id);
+    const tabs = segmentTabsRef.current;
+    const firstSegment = tabs?.nextElementSibling;
+    if (tabs && firstSegment && firstSegment.getBoundingClientRect().top < tabs.getBoundingClientRect().bottom) {
+      firstSegment.scrollIntoView({ block: "start" });
+    }
+  };
 
   // Start from the default tiles so server and client render the same HTML, then
   // rotate, pausing on hover and for visitors who prefer reduced motion.
@@ -293,6 +482,7 @@ export default function Home() {
               href="/catalogue.pdf"
               download
               className={styles.navButtonOutline}
+              aria-label="Download catalogue"
             >
               <ProductIcon name="download" size={16} strokeWidth={1.8} />
               <span className={styles.navButtonLabel}>Download Catalogue</span>
@@ -334,7 +524,7 @@ export default function Home() {
                 Reliable bags, tarpaulins, and materials for your business.
               </h1>
               <p className={styles.heroLead}>
-                We manufacture and print high-strength bags, tarpaulins, and non-woven rolls for retail, logistics, and industrial use — at bulk scale, with fast sampling.
+                We manufacture and print high-strength bags, tarpaulins, and non-woven rolls for retail, logistics, and industrial use. Bulk orders, with fast sampling.
               </p>
               <div className={styles.heroActions}>
                 <a className={styles.primaryCta} href="#products">
@@ -407,35 +597,64 @@ export default function Home() {
             </div>
           </header>
 
-          <div className={styles.productGrid}>
-            {productCategories.map((product) => (
-              <article key={product.slug} className={styles.productCard}>
-                <button
-                  type="button"
-                  className={styles.productImageWrapper}
-                  onClick={() => handleImageClick(product)}
-                  aria-label={`Preview ${product.title}`}
-                >
-                  <Image
-                    src={`/products/${product.slug}.jpg`}
-                    alt={product.title}
-                    width={640}
-                    height={640}
-                    sizes="(max-width: 760px) 50vw, (max-width: 1000px) 33vw, 25vw"
-                    className={styles.productImage}
-                  />
-                </button>
-                <div className={styles.productBody}>
-                  <h3 className={styles.productTitle}>{product.title}</h3>
-                  <p className={styles.productDescription}>{product.description}</p>
-                  <Link href={`/products/${product.slug}`} className={styles.productLink}>
-                    View details
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </article>
+          <div ref={segmentTabsRef} className={styles.segmentTabs} role="group" aria-label="Filter products by segment">
+            {[{ id: "all", title: "All products" }, ...productSegments].map((segment) => (
+              <button
+                key={segment.id}
+                type="button"
+                className={`${styles.segmentTab} ${activeSegment === segment.id ? styles.segmentTabActive : ""}`}
+                aria-pressed={activeSegment === segment.id}
+                onClick={(e) => {
+                  selectSegment(segment.id);
+                  e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+                }}
+              >
+                {segment.title}
+              </button>
             ))}
           </div>
+
+          {segmentedProducts
+            .filter((segment) => activeSegment === "all" || segment.id === activeSegment)
+            .map((segment) => (
+              <div key={segment.id} className={styles.segment}>
+                <div className={styles.segmentHeader}>
+                  <h3 className={styles.segmentTitle}>{segment.title}</h3>
+                  <span className={styles.segmentCount}>
+                    {segment.products.length} products
+                  </span>
+                </div>
+                <div className={styles.productGrid}>
+                  {segment.products.map((product) => (
+                    <article key={product.slug} className={styles.productCard}>
+                      <button
+                        type="button"
+                        className={styles.productImageWrapper}
+                        onClick={() => handleImageClick(product)}
+                        aria-label={`Preview ${product.title}`}
+                      >
+                        <Image
+                          src={`/products/${product.slug}.jpg`}
+                          alt={product.title}
+                          width={640}
+                          height={640}
+                          sizes="(max-width: 760px) 50vw, (max-width: 1000px) 33vw, 25vw"
+                          className={styles.productImage}
+                        />
+                      </button>
+                      <div className={styles.productBody}>
+                        <h4 className={styles.productTitle}>{product.title}</h4>
+                        <p className={styles.productDescription}>{product.description}</p>
+                        <Link href={`/products/${product.slug}`} className={styles.productLink}>
+                          View details
+                          <span aria-hidden="true">→</span>
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ))}
         </section>
 
         {/* PROCESS */}
@@ -479,7 +698,7 @@ export default function Home() {
             <div>
               <h2 className={styles.sectionTitle}>Manufacturing & printing, end to end</h2>
               <p className={styles.sectionLead}>
-                Quality control built into every stage — from raw material to finished print, your supply stays reliable and your brand stays sharp.
+                Quality checks at every stage, from raw material to finished print, so your supply stays reliable and your brand looks sharp.
               </p>
             </div>
           </header>
@@ -497,6 +716,98 @@ export default function Home() {
           </div>
         </section>
 
+        {/* REVIEWS: add reviews in src/data/reviews.ts */}
+        <section id="reviews" className={styles.section}>
+          <header className={styles.sectionHeader}>
+            <div className={styles.sectionLabel}>
+              <span className={styles.sectionNumber}>04</span>
+              <span className={styles.sectionEyebrow}>Reviews</span>
+            </div>
+            <div>
+              <h2 className={styles.sectionTitle}>What our customers say</h2>
+              <p className={styles.sectionLead}>
+                {reviews.length > 0
+                  ? "Reviews from businesses we supply, as posted on Google."
+                  : "See what businesses we supply say about us on Google."}
+              </p>
+            </div>
+          </header>
+
+          <div className={styles.reviewSummary}>
+            {googleSummary.rating > 0 ? (
+              <div className={styles.reviewScore}>
+                <span className={styles.reviewScoreValue}>{googleSummary.rating.toFixed(1)}</span>
+                <div>
+                  <Stars rating={googleSummary.rating} size={20} />
+                  <div className={styles.reviewScoreCount}>Rated on Google</div>
+                </div>
+              </div>
+            ) : (
+              <p className={styles.reviewSummaryText}>
+                Customers rate and review us on Google Maps.
+              </p>
+            )}
+            <div className={styles.reviewActions}>
+              <a href={googleSummary.mapsUrl} target="_blank" rel="noreferrer" className={styles.primaryCta}>
+                Read all reviews on Google
+                <span aria-hidden="true">→</span>
+              </a>
+              {googleSummary.writeReviewUrl && (
+                <a href={googleSummary.writeReviewUrl} target="_blank" rel="noreferrer" className={styles.secondaryCta}>
+                  Write a review
+                </a>
+              )}
+            </div>
+          </div>
+
+          {reviews.length > 0 && (
+            <div
+              className={styles.reviewCarousel}
+              onMouseEnter={() => setReviewsPaused(true)}
+              onMouseLeave={() => setReviewsPaused(false)}
+              onFocus={() => setReviewsPaused(true)}
+              onBlur={() => setReviewsPaused(false)}
+            >
+              {/* Hidden copy used only to measure the longest review. */}
+              <div ref={reviewMeasureRef} className={`${styles.reviewGrid} ${styles.reviewMeasure}`} aria-hidden="true">
+                {reviews.map((review, i) => (
+                  <ReviewCard key={i} review={review} />
+                ))}
+              </div>
+              <div
+                className={styles.reviewGrid}
+                style={reviewCardHeight ? { gridAutoRows: `minmax(${reviewCardHeight}px, auto)` } : undefined}
+              >
+                {visibleReviews.map(({ review, index }) => (
+                  <ReviewCard
+                    key={index}
+                    review={review}
+                    expanded={expandedReview === index}
+                    onToggle={() => setExpandedReview((open) => (open === index ? null : index))}
+                  />
+                ))}
+              </div>
+              {reviews.length > REVIEWS_SHOWN && (
+                <div className={styles.reviewDots}>
+                  {reviews.map((review, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      className={`${styles.reviewDot} ${i === reviewStart ? styles.reviewDotActive : ""}`}
+                      onClick={() => {
+                        setExpandedReview(null);
+                        setReviewStart(i);
+                      }}
+                      aria-label={`Show reviews starting from ${review.name}`}
+                      aria-current={i === reviewStart}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
         {/* CTA STRIP */}
         <section className={styles.ctaStrip}>
           <div className={styles.ctaStripPattern} aria-hidden="true" />
@@ -507,7 +818,7 @@ export default function Home() {
             </div>
             <h2 className={styles.ctaStripTitle}>Let&apos;s talk about your order.</h2>
             <p className={styles.ctaStripLead}>
-              Samples, custom sizes, multi-color printing, bulk shipments. Send us a message and we&apos;ll get back to you the same day.
+              Samples, custom sizes, multi-colour printing, bulk shipments. Send us a message and we&apos;ll get back to you the same day.
             </p>
             <div className={styles.ctaStripActions}>
               <QuoteButton className={styles.ctaStripPrimary} productOptions={quoteOptions}>
@@ -532,7 +843,7 @@ export default function Home() {
         <section id="contact" className={styles.section}>
           <header className={styles.sectionHeader}>
             <div className={styles.sectionLabel}>
-              <span className={styles.sectionNumber}>04</span>
+              <span className={styles.sectionNumber}>05</span>
               <span className={styles.sectionEyebrow}>Contact</span>
             </div>
             <div>

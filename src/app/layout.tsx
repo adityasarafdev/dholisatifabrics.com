@@ -13,9 +13,9 @@ const geistSans = Geist({
 const siteUrl = "https://www.dholisatifabrics.com";
 const siteName = "Shree Dholi Sati Fabrics";
 const siteTitle =
-  "Shree Dholi Sati Fabrics — Industrial Bags, Tarpaulins & Non-Woven Manufacturer in Patna, Bihar";
+  "Shree Dholi Sati Fabrics | Industrial Bags, Tarpaulins & Non-Woven Manufacturer in Patna, Bihar";
 const siteDescription =
-  "Manufacturer of industrial-grade bags, tarpaulins, non-woven rolls, HDPE/LDPE sheets, jute bags, and printed packaging. Bulk manufacturing with fast sampling and custom printing — based in Patna, Bihar with pan-India shipping.";
+  "Manufacturer of industrial-grade bags, tarpaulins, non-woven rolls, HDPE/LDPE sheets, jute bags, and printed packaging. Bulk manufacturing with fast sampling and custom printing. Based in Patna, Bihar, with pan-India shipping.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: `%s — ${siteName}`,
+    template: `%s | ${siteName}`,
   },
   description: siteDescription,
   applicationName: siteName,
@@ -63,6 +63,9 @@ export const metadata: Metadata = {
     "LDPE liner bags",
     "BOPP labels",
     "non-woven box bags",
+    "loop handle box bags",
+    "pedal sealing machine",
+    "digital weighing scale",
   ],
   formatDetection: { email: false, address: false, telephone: false },
   alternates: { canonical: "/" },

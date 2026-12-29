@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dholisatifabrics.com
 
-## Getting Started
+Website for Shree Dholi Sati Fabrics, Patna. Built with Next.js (App Router).
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Adding a product
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Put a square photo (1000 x 1000 JPG) in `public/products/<slug>.jpg`.
+2. Add the full product entry to `src/data/products.ts`. This creates the product page, the sitemap entry and the quote form option.
+3. Add a card for it to `productCategories` in `src/app/page.tsx`, and add its slug to one of the `productSegments` on the same page. The build fails if a product is not in a segment.
 
-## Learn More
+## Customer reviews
 
-To learn more about Next.js, take a look at the following resources:
+Reviews live in `src/data/reviews.ts`. Copy them word for word from the Google Maps listing and set the overall star rating there. The homepage shows three reviews at a time and rotates through the rest.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Quote form email
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The quote form sends mail through Gmail. Set these environment variables:
 
-## Deploy on Vercel
+- `GMAIL_USER`: the Gmail address the site sends from
+- `GMAIL_APP_PASSWORD`: an app password for that account
+- `QUOTE_TO_EMAIL`: the inbox that receives enquiries (defaults to dholisatifabrics89@gmail.com)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Without them, enquiries are printed to the console in development.

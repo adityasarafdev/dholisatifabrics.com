@@ -479,6 +479,74 @@ button.ctaStripPrimary {
   max-width: 62ch;
 }
 
+/* ---------- Product segments ---------- */
+
+.segmentTabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.segmentTab {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.segmentTab:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.segmentTab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.segmentTabActive,
+.segmentTabActive:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+
+.segment + .segment {
+  margin-top: 48px;
+}
+
+.segmentHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.segmentTitle {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+}
+
+.segmentCount {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 /* ---------- Product grid ---------- */
 
 .productGrid {
@@ -1385,5 +1453,410 @@ button.ctaStripPrimary {
   .contactValue {
     font-size: 14.5px;
     word-break: break-all;
+  }
+}
+
+/* ---------- Reviews ---------- */
+/* Values follow the capability cards, trust icons and hero metrics above. */
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.star {
+  position: relative;
+  display: inline-block;
+}
+
+.star svg {
+  display: block;
+}
+
+.starEmpty {
+  fill: var(--border-strong);
+}
+
+.starFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  fill: var(--highlight);
+}
+
+.reviewSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  margin-bottom: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.reviewSummaryText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.reviewScore {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.reviewScoreValue {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.reviewScoreCount {
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.reviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.reviewCarousel {
+  position: relative;
+}
+
+/* Invisible copy of every review, laid out like the real grid, used to find the
+   tallest card. */
+.reviewMeasure {
+  position: absolute;
+  inset: 0 0 auto 0;
+  align-items: start;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.reviewCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.reviewCard:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.reviewTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reviewQuote {
+  fill: var(--accent-tint);
+}
+
+.reviewText {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+  white-space: pre-line;
+}
+
+/* Reviews show at most five lines until Read more is pressed. */
+.reviewTextClamped {
+  flex: 0 1 auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reviewMore {
+  align-self: flex-start;
+  margin-top: -4px;
+  padding: 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.reviewMore:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.reviewAuthor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Keeps the name row on the bottom edge so it lines up across cards. */
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+}
+
+.reviewAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.reviewMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.reviewName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.reviewSource {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.reviewDots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.reviewDot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.reviewDotActive {
+  width: 22px;
+  background: var(--accent);
+}
+
+.reviewMore:focus-visible,
+.reviewDot:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviewCard:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Product segments on phones ---------- */
+
+@media (max-width: 640px) {
+  /* Tabs stay pinned under the navbar and scroll sideways. */
+  .segmentTabs {
+    position: sticky;
+    top: 64px;
+    z-index: 10;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin: 0 -22px 24px;
+    /* Extra right padding lets the last tab scroll clear of the fade. */
+    padding: 10px 56px 10px 22px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--divider);
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+    scroll-padding-inline: 22px 56px;
+  }
+
+  .segmentTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .segmentTab {
+    flex-shrink: 0;
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  .segment {
+    scroll-margin-top: 130px;
+  }
+
+  .segment + .segment {
+    margin-top: 32px;
+  }
+
+  .segmentTitle {
+    font-size: 17px;
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .productBody {
+    padding: 10px 12px 12px;
+    gap: 4px;
+  }
+
+  .productTitle {
+    font-size: 13.5px;
+  }
+
+  .productDescription {
+    font-size: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .productLink {
+    font-size: 12.5px;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .segmentTabs {
+    margin-left: -18px;
+    margin-right: -18px;
+    padding-left: 18px;
+  }
+}
+
+/* ---------- Reviews on phones ---------- */
+
+@media (max-width: 640px) {
+  .reviewSummary {
+    padding: 20px;
+  }
+
+  .reviewActions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  /* Swipe through reviews sideways instead of one long column. */
+  .reviewGrid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -22px;
+    padding: 0 22px 4px;
+    scroll-padding-inline: 22px;
+    scrollbar-width: none;
+  }
+
+  .reviewGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reviewCard {
+    scroll-snap-align: start;
+    padding: 22px;
+  }
+
+  .reviewCard:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .reviewGrid {
+    margin: 0 -18px;
+    padding: 0 18px 4px;
+    scroll-padding-inline: 18px;
+  }
+}
+
+/* ---------- Navbar on narrow phones ---------- */
+/* The buttons never shrink. The shop name gives way first, so nothing is pushed
+   off the right edge (for example on 430 to 500 pixel wide phones). The ellipsis
+   is only a safety net for widths not covered below. */
+
+.navLogo {
+  min-width: 0;
+}
+
+.navBrandName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navRight {
+  flex-shrink: 0;
+}
+
+/* Hide the name where it would not fit in full. Between 641 and 720 pixels the
+   buttons show their text labels, so the name runs out of room there too. */
+@media (max-width: 545px), (min-width: 641px) and (max-width: 730px) {
+  .navBrandName {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .navContainer {
+    gap: 8px;
+  }
+
+  .navButtonLabelShort {
+    display: none;
   }
 }

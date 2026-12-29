@@ -201,7 +201,7 @@ export const products: Record<string, Product> = {
     heroBadges: ["High Strength", "Moisture Resistant", "Tear & Puncture Resistant"],
     hero: { src: "/products/hdpe-bag-sacks.jpg", alt: "HDPE Bags & Sacks" },
     intro:
-      "Premium quality HDPE bags and sacks engineered for strength, durability, and safe storage of a wide range of materials. Trusted for packaging — preferred for performance.",
+      "Premium quality HDPE bags and sacks engineered for strength, durability, and safe storage of a wide range of materials. Trusted by businesses that need dependable packaging.",
     highlights: [
       { icon: "shield", label: "High Strength", description: "Engineered to carry heavy loads reliably." },
       { icon: "droplet", label: "Moisture Resistant", description: "Keeps contents dry and protected." },
@@ -210,11 +210,11 @@ export const products: Record<string, Product> = {
     ],
     features: [],
     uses: [
-      { icon: "sprout", label: "Fertilizer — Urea, DAP, NPK, Bio-Fertilizer" },
+      { icon: "sprout", label: "Fertilizer: Urea, DAP, NPK, Bio-Fertilizer" },
       { icon: "wrench", label: "Wire Nails & Hardware" },
       { icon: "construction", label: "Cement & Building Materials" },
-      { icon: "flame", label: "Spices — Chilli, Turmeric, Coriander, Masala" },
-      { icon: "tractor", label: "Agriculture — Seeds, Grains, Pulses" },
+      { icon: "flame", label: "Spices: Chilli, Turmeric, Coriander, Masala" },
+      { icon: "tractor", label: "Agriculture: Seeds, Grains, Pulses" },
       { icon: "flask", label: "Chemicals & Industries" },
       { icon: "package", label: "Clothing & Textiles" },
     ],
@@ -266,7 +266,7 @@ export const products: Record<string, Product> = {
     heroBadges: ["100% Waterproof", "UV Resistant", "Tear Resistant", "Extra Strong"],
     hero: { src: "/products/hdpe-tarpaulin.jpg", alt: "HDPE Tarpaulin" },
     intro:
-      "Heavy-duty HDPE tarpaulin made from high-density polyethylene virgin material. Laminated woven fabric with LDPE coating on both sides — waterproof, rot-proof, UV-stabilized for long life.",
+      "Heavy-duty HDPE tarpaulin made from high-density polyethylene virgin material. Laminated woven fabric with LDPE coating on both sides. Waterproof, rot-proof, and UV-stabilised for long life.",
     highlights: [
       { icon: "droplet", label: "100% Waterproof" },
       { icon: "sun", label: "UV Resistant" },
@@ -317,7 +317,7 @@ export const products: Record<string, Product> = {
     heroBadges: ["Heavy Duty", "Safe & Secure", "XL Capacity"],
     hero: { src: "/products/delivery-cargo-bags.jpg", alt: "Delivery Cargo Bag" },
     intro:
-      "Extra-large delivery cargo bag designed to carry huge shipments safely and securely. Built strong for heavy loads and repeated use — one bag, many parcels, zero worries.",
+      "Extra-large delivery cargo bag designed to carry huge shipments safely and securely. Built strong for heavy loads and repeated use, so one bag carries many parcels.",
     highlights: [
       { icon: "package", label: "Extra Spacious", description: "Huge storage capacity for bulk orders." },
       { icon: "shield", label: "Strong & Durable", description: "Heavy-duty fabric for long-lasting use." },
@@ -351,7 +351,7 @@ export const products: Record<string, Product> = {
     heroBadges: ["Strong", "Flexible", "Reliable"],
     hero: { src: "/products/ldpe-sheets.jpg", alt: "LDPE Sheet" },
     intro:
-      "High-quality LDPE sheets for multiple industrial and commercial applications. LDPE (Low Density Polyethylene) sheets are flexible, lightweight, and highly durable — with excellent chemical resistance, moisture protection, and UV stability.",
+      "High-quality LDPE sheets for multiple industrial and commercial applications. LDPE (Low Density Polyethylene) sheets are flexible, lightweight, and highly durable, with excellent chemical resistance, moisture protection, and UV stability.",
     highlights: [
       { icon: "shield", label: "Strong & Durable" },
       { icon: "droplet", label: "Water Resistant" },
@@ -391,7 +391,7 @@ export const products: Record<string, Product> = {
     heroBadges: ["Premium Quality", "Custom Printing", "Food Grade Material"],
     hero: { src: "/products/packaging-pouches.jpg", alt: "Packaging Pouch" },
     intro:
-      "High-quality packaging pouches designed to protect, preserve, and promote your products. Perfect for every packaging need — with custom print, window options, and food-grade materials.",
+      "High-quality packaging pouches designed to protect, preserve, and promote your products. Available with custom print, window options, and food-grade materials.",
     highlights: [
       { icon: "shield", label: "Strong & Durable" },
       { icon: "shieldCheck", label: "Food Grade & Safe Material" },
@@ -596,7 +596,7 @@ export const products: Record<string, Product> = {
     heroBadges: ["Eco-Friendly", "Natural Fiber", "Reusable"],
     hero: { src: "/products/jute-bags.jpg", alt: "Jute Bag" },
     intro:
-      "Eco-friendly jute bags combining sustainability with style. Made from natural fiber — perfect for environmentally conscious businesses and gifting.",
+      "Eco-friendly jute bags combining sustainability with style. Made from natural fibre, a good fit for eco-conscious businesses and gifting.",
     highlights: defaultHighlights,
     features: [],
     uses: [
@@ -771,6 +771,40 @@ export const products: Record<string, Product> = {
     sizes: ["Small", "Medium", "Large", "Custom"],
     customization: defaultCustomization,
     footerTagline: "Carry Every Box With Confidence.",
+    theme: "cream",
+  },
+
+  "loop-handle-box-bag": {
+    slug: "loop-handle-box-bag",
+    title: "Loop Handle Box Bags",
+    shortDescription: "Non-woven box bags with stitched loop handles and side gusset.",
+    tagline: "Strong Loops. Spacious Box.",
+    heroBadges: ["Strong Loop Handles", "Side Gusset", "High Quality Printing"],
+    hero: { src: "/products/loop-handle-box-bag.jpg", alt: "Printed Loop Handle Box Bag" },
+    intro:
+      "Non-woven box bags with soft woven loop handles stitched to the bag and finished with a heat punch for extra hold. The wide side gusset and flat base keep gift boxes, sweet boxes, and garments upright, and the front, back, and gusset can carry your logo in sharp print.",
+    highlights: [
+      { icon: "bag", label: "Strong Loop Handles", description: "Woven handles that stay comfortable under load." },
+      { icon: "shield", label: "Premium Heat Punch Finish", description: "Stitched and heat punched joints for extra strength." },
+      { icon: "box", label: "Spacious Side Gusset", description: "Holds boxes upright on a flat base." },
+      { icon: "printer", label: "High Quality Printing", description: "Sharp, clean print for your brand." },
+    ],
+    features: [
+      { icon: "check", label: "Premium Quality Non-Woven Fabric" },
+      { icon: "check", label: "Handles in Black, White, or Custom Colours" },
+      { icon: "check", label: "Wide Box Shape with Flat Base" },
+      { icon: "check", label: "Print on Front, Back & Gusset" },
+    ],
+    uses: [
+      { icon: "gift", label: "Gift Shops & Return Gifts" },
+      { icon: "shirt", label: "Boutiques & Garment Stores" },
+      { icon: "box", label: "Sweet & Dry Fruit Boxes" },
+      { icon: "party", label: "Weddings & Events" },
+      { icon: "megaphone", label: "Corporate Giveaways" },
+    ],
+    sizes: ["Small", "Medium", "Large", "Custom"],
+    customization: defaultCustomization,
+    footerTagline: "Gift It in Style.",
     theme: "cream",
   },
 
@@ -1169,6 +1203,70 @@ export const products: Record<string, Product> = {
     ],
     sizes: ["For 12 inch Pouches", "For 17 inch Pouches"],
     footerTagline: "Seal It Standing. Ship It Fresh.",
+    theme: "dark",
+  },
+
+  "pedal-sealing-machine": {
+    slug: "pedal-sealing-machine",
+    title: "Pedal Sealing Machine",
+    shortDescription: "Foot operated heat sealer that keeps both hands free for the bag.",
+    tagline: "Press the Pedal. Seal the Pack.",
+    heroBadges: ["Foot Operated", "Hands Free", "Wide Sealing Jaw"],
+    hero: { src: "/products/pedal-sealing-machine.jpg", alt: "Foot Operated Pedal Sealing Machine" },
+    intro:
+      "Floor standing impulse sealer worked by a foot pedal, so both hands stay free to hold and line up the bag. Rest the pouch on the tray, press the pedal, and the heated jaws give a clean, strong seal. Suits plastic, laminated, and LDPE bags of snacks, grains, and other loose products.",
+    highlights: [
+      { icon: "shoe", label: "Foot Pedal Operation" },
+      { icon: "hand", label: "Both Hands Free" },
+      { icon: "thermometer", label: "Adjustable Heat Timer" },
+      { icon: "shield", label: "Sturdy Metal Stand" },
+    ],
+    features: [
+      { icon: "check", label: "Adjustable Working Height" },
+      { icon: "check", label: "Support Tray for Heavy Bags" },
+      { icon: "check", label: "No Warm Up Needed" },
+      { icon: "check", label: "Seals Plastic, Laminated & LDPE Bags" },
+    ],
+    uses: [
+      { icon: "wheat", label: "Namkeen & Chips" },
+      { icon: "sprout", label: "Rice, Pulses & Grains" },
+      { icon: "flame", label: "Spices & Masala" },
+      { icon: "packageOpen", label: "Plastic & Laminated Bags" },
+      { icon: "factory", label: "Shops & Packing Units" },
+    ],
+    footerTagline: "Hands on the Bag. Foot on the Pedal.",
+    theme: "dark",
+  },
+
+  "digital-platform-weighing-scale": {
+    slug: "digital-platform-weighing-scale",
+    title: "Digital Platform Weighing Scale",
+    shortDescription: "200 kg digital platform scale with stainless steel pan and handle.",
+    tagline: "Weigh Every Bag. Exactly.",
+    heroBadges: ["Up to 200 kg", "Stainless Steel Pan", "Bright LED Display"],
+    hero: { src: "/products/digital-platform-weighing-scale.jpg", alt: "Digital Platform Weighing Scale" },
+    intro:
+      "Heavy duty digital platform scale for weighing sacks, cartons, and bulk goods up to 200 kg. The 30 x 30 cm stainless steel pan is easy to clean, the folding handle frame helps steady larger loads, and the bright LED display with tare and zero keys makes daily weighing quick and accurate.",
+    highlights: [
+      { icon: "scale", label: "Up to 200 kg Capacity" },
+      { icon: "ruler", label: "30 x 30 cm Platform" },
+      { icon: "zap", label: "Bright LED Display" },
+      { icon: "shield", label: "Stainless Steel Pan" },
+    ],
+    features: [
+      { icon: "check", label: "Tare & Zero Functions" },
+      { icon: "check", label: "Adjustable Levelling Feet" },
+      { icon: "check", label: "Handle Frame for Bulky Loads" },
+      { icon: "check", label: "Mains & Rechargeable Battery Operation" },
+    ],
+    uses: [
+      { icon: "warehouse", label: "Warehouses & Godowns" },
+      { icon: "wheat", label: "Grain & Flour Mills" },
+      { icon: "package", label: "Parcels & Courier" },
+      { icon: "shoppingBag", label: "Kirana & Wholesale Shops" },
+      { icon: "factory", label: "Factories & Packing Units" },
+    ],
+    footerTagline: "Accurate Weight. Fair Trade.",
     theme: "dark",
   },
 
